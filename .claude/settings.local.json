@@ -7,7 +7,21 @@
       "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:3000)",
       "Bash(git init *)",
       "Bash(git add *)",
-      "Bash(git commit *)"
+      "Bash(git commit *)",
+      "Bash(git config *)",
+      "Bash(ls tailwind.config.*)",
+      "Bash(ls eslint.config.* .eslintrc*)",
+      "Bash(ls -d src/)",
+      "Bash(ls postcss.config.*)",
+      "Bash(git check-ignore *)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:3000/api/auth -X POST -H \"Content-Type: application/json\" -d '{\"password\":\"test\"}')",
+      "Bash(curl -s -X POST http://localhost:3000/api/auth -H \"Content-Type: application/json\" -d '{\"password\":\"test123\"}' -i)",
+      "Bash(curl -s -X POST http://localhost:3000/api/auth -H \"Content-Type: application/json\" -d '{\"password\":\"wrong\"}' -i)",
+      "Bash(curl -s -X POST http://localhost:3000/api/auth -H \"Content-Type: application/json\" -d '{}' -i)",
+      "Bash(curl -v http://localhost:3000/translate)",
+      "Bash(curl -v http://localhost:3000/)",
+      "Bash(curl -v -H \"Cookie: auth=test123\" http://localhost:3000/)",
+      "Read(//c/Users/Lenovo/AppData/Local/Temp/claude/c--Users-Lenovo-OneDrive-Desktop-trans/79e59a9b-8f19-47a7-aa24-099b05407e3d/tasks/**)"
     ]
   }
 }
