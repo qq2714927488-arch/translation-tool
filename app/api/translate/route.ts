@@ -1,7 +1,7 @@
-import { NextResponse } from "next/server";
+import { NextResponse, NextRequest } from "next/server";
 import { translateText } from "@/lib/deepseek";
 
-export async function POST(request: Request) {
+export async function POST(request: NextRequest) {
   // 校验 cookie
   const authCookie = request.cookies.get("auth");
   if (authCookie?.value !== process.env.ACCESS_PASSWORD) {

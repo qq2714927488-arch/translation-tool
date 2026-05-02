@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
-export function middleware(request: NextRequest) {
+export default function proxy(request: NextRequest) {
   // 只保护 /translate 路径
   if (request.nextUrl.pathname.startsWith("/translate")) {
     const authCookie = request.cookies.get("auth");
