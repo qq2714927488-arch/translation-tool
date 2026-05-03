@@ -1,27 +1,22 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
-export default function proxy(request: NextRequest) {
-  // 只保护 /translate 路径
+export function middleware(request: NextRequest) {
   if (request.nextUrl.pathname.startsWith("/translate")) {
     const authCookie = request.cookies.get("auth");
     if (authCookie?.value !== process.env.ACCESS_PASSWORD) {
-      const loginUrl = new URL("/", request.url);
-      return NextResponse.redirect(loginUrl);
+      return NextResponse.redirect(new URL("/", request.url));
     }
   }
 
-  // 已登录用户访问首页 → 直接跳转翻译页
   if (request.nextUrl.pathname === "/") {
     const authCookie = request.cookies.get("auth");
     if (authCookie?.value === process.env.ACCESS_PASSWORD) {
-      const translateUrl = new URL("/translate", request.url);
-      return NextResponse.redirect(translateUrl);
+      return NextResponse.redirect(new URL("/translate", request.url));
     }
   }
 
-  // Next.js 16: 不需要 NextResponse.next()，直接 return 即可
-  return;
+  return NextResponse.next();
 }
 
 export const config = {
