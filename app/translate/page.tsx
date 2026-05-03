@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import styles from "./page.module.css";
 
@@ -11,7 +11,19 @@ export default function TranslatePage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [copied, setCopied] = useState(false);
+  const [checking, setChecking] = useState(true);
   const router = useRouter();
+
+  useEffect(() => {
+    fetch("/api/auth")
+      .then((res) => {
+        if (!res.ok) router.push("/");
+      })
+      .catch(() => router.push("/"))
+      .finally(() => setChecking(false));
+  }, [router]);
+
+  if (checking) return null;
 
   async function handleTranslate() {
     if (!input.trim()) return;
